@@ -68,9 +68,6 @@ body{font-family:'Nanum Gothic',sans-serif;color:#222;line-height:1.75;word-brea
 .home-hero .wrap{max-width:1260px;margin:0 auto;padding:80px 28px;position:relative;z-index:2;}
 .hero-flex{display:flex;align-items:center;gap:54px;}
 .hero-copy{flex:1;min-width:0;}
-.hero-mascot{flex-shrink:0;width:360px;animation:heroFadeIn 0.9s ease-out 0.5s both,heroFloat 6s ease-in-out 1.2s infinite;}
-.hero-mascot img{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 26px rgba(20,60,110,0.28));}
-@keyframes heroFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
 .hero-accent{width:48px;height:3px;background:linear-gradient(90deg,#4a9eda,#7ec8e3);border-radius:2px;margin-bottom:20px;animation:heroFadeIn 0.8s ease-out 0.2s both;}
 .home-dept{font-family:Arial,'Helvetica Neue',sans-serif;font-size:0.82rem;color:rgba(13,52,80,0.62);letter-spacing:0.03em;text-transform:uppercase;margin-bottom:14px;font-weight:700;animation:heroFadeIn 0.8s ease-out 0.3s both;}
 .home-hero h1{font-family:Arial,'Helvetica Neue',sans-serif;font-size:3.2rem;font-weight:700;line-height:1.1;margin-bottom:8px;letter-spacing:-0.03em;animation:heroFadeIn 0.8s ease-out 0.4s both;background:linear-gradient(135deg,#0a2a47 0%,#1f6fb2 55%,#0a2a47 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
@@ -92,10 +89,11 @@ body{font-family:'Nanum Gothic',sans-serif;color:#222;line-height:1.75;word-brea
 .home-box .box-title{font-size:0.88rem;font-weight:800;color:#003366;text-transform:uppercase;letter-spacing:0.06em;transition:color .3s;}
 .home-box:hover .box-title{color:#2a7abf;}
 .home-panels{max-width:1260px;margin:0 auto;padding:48px 28px 70px;display:grid;grid-template-columns:1fr;gap:48px;}
+.home-panel{min-width:0;}
 .home-panel h2{font-size:1.1rem;font-weight:800;color:#003366;padding-bottom:12px;border-bottom:2px solid #003366;margin-bottom:18px;}
 .home-panel ul{list-style:none;}
 .home-panel li{padding:12px 0;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;font-size:0.95rem;}
-.home-panel li a{color:#333;text-decoration:none;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.home-panel li a{color:#333;text-decoration:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .home-panel li a:hover{color:#2a7abf;}
 .home-panel li .date{color:#aaa;font-size:0.82rem;flex-shrink:0;margin-left:16px;}
 .badge-new{display:inline-block;background:#2a7abf;color:#fff;font-size:0.65rem;padding:2px 7px;border-radius:2px;margin-right:8px;font-weight:700;vertical-align:middle;}
@@ -236,14 +234,12 @@ body{font-family:'Nanum Gothic',sans-serif;color:#222;line-height:1.75;word-brea
   .home-panels{grid-template-columns:1fr;}
   .home-boxes{grid-template-columns:repeat(2,1fr);}
   .hero-flex{flex-direction:column;align-items:flex-start;gap:36px;}
-  .hero-mascot{width:260px;align-self:center;}
   .site-footer .wrap{flex-direction:column;}
   .research-figure{grid-template-columns:1fr;}
 }
 @media(max-width:600px){
   .home-hero h1{font-size:1.9rem;}
   .home-hero{min-height:450px;}
-  .hero-mascot{width:200px;}
   .home-boxes{grid-template-columns:1fr;}
   .logo-tile{height:58px;width:58px;border-radius:10px;}
   .header-divider{height:38px;}
@@ -338,6 +334,26 @@ body{font-family:'Nanum Gothic',sans-serif;color:#222;line-height:1.75;word-brea
   .home-boxes{grid-template-columns:1fr;}
 }
 
+/* Hero rotating lab news */
+.hero-news{flex-shrink:0;width:450px;animation:heroFadeIn 0.9s ease-out 0.5s both;}
+.hn-frame{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 54px rgba(10,40,80,0.24);display:grid;}
+.hn-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s;cursor:pointer;display:block;border:none;padding:0;margin:0;width:100%;text-align:left;background:#fff;font:inherit;color:inherit;}
+.hn-slide.active{opacity:1;visibility:visible;}
+.hn-img{display:block;aspect-ratio:4/3;overflow:hidden;background:#e8eef4;}
+.hn-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+.hn-slide:hover .hn-img img{transform:scale(1.04);}
+.hn-cap{display:block;padding:18px 22px 20px;}
+.hn-date{display:block;font-family:Arial,'Helvetica Neue',sans-serif;font-size:0.76rem;font-weight:700;letter-spacing:0.08em;color:#c2570c;margin-bottom:7px;}
+.hn-title{font-size:1.1rem;font-weight:800;line-height:1.45;color:#0a2a47;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em;}
+.hn-slide:focus-visible{outline:3px solid #5aa6e0;outline-offset:-3px;}
+.hn-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:0 4px;}
+.hn-dots{display:flex;gap:8px;}
+.hn-dots button{width:8px;height:8px;border-radius:4px;border:none;background:rgba(19,52,76,0.25);cursor:pointer;padding:0;transition:width .3s,background .3s;}
+.hn-dots button.active{width:26px;background:#0a2a47;}
+.hn-all{font-size:0.9rem;font-weight:700;color:#0a2a47;text-decoration:none;}
+.hn-all:hover{text-decoration:underline;}
+@media(prefers-reduced-motion:reduce){.hn-slide,.hn-img img{transition:none;}}
+@media(max-width:900px){.hero-news{width:100%;max-width:520px;align-self:center;}}
 /* ===================== HOME NEWS SLIDER ===================== */
 .home-news{background:#fff;padding:80px 0 84px;border-bottom:1px solid #e9eef4;}
 .news-inner{max-width:1260px;margin:0 auto;padding:0 28px;}
@@ -555,9 +571,7 @@ body.modal-open{overflow:hidden;}
           </div>
           <p class="en-intro">Tracing the sources and impacts of organic aerosols.</p>
         </div>
-        <div class="hero-mascot">
-          <img src="https://knu-airlab.github.io/KNUair.png?v=1" alt="KNU Air 마스코트"/>
-        </div>
+        <div class="hero-news" id="heroNews" aria-label="연구실 소식"></div>
       </div>
     </div>
   </div>
@@ -1568,6 +1582,61 @@ window.addEventListener('scroll',()=>{
   const h=document.querySelector('.site-header');
   if(h)h.classList.toggle('scrolled',window.scrollY>10);
 });
+
+// Hero rotating lab news (built from the "연구실 소식" cards, newest first)
+(function(){
+  const box=document.getElementById('heroNews');
+  if(!box)return;
+  const seen=new Set();
+  const items=[];
+  document.querySelectorAll('#newsTrack .news-card').forEach(c=>{
+    const id=c.dataset.news;
+    if(!id||seen.has(id)||items.length>=5)return;
+    seen.add(id);
+    const img=c.querySelector('.news-thumb img');
+    const h=c.querySelector('.news-text h3').cloneNode(true);
+    h.querySelectorAll('.badge-new').forEach(b=>b.remove());
+    items.push({id:id,src:img?img.getAttribute('src'):'',title:h.textContent.trim(),date:(c.querySelector('.news-date')||{}).textContent||''});
+  });
+  if(!items.length){box.style.display='none';return;}
+  const frame=document.createElement('div');frame.className='hn-frame';
+  const foot=document.createElement('div');foot.className='hn-foot';
+  const dots=document.createElement('div');dots.className='hn-dots';
+  const slides=items.map((it,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='hn-slide';
+    const wrap=document.createElement('span');wrap.className='hn-img';
+    const im=document.createElement('img');im.src=it.src;im.alt='';wrap.appendChild(im);
+    const cap=document.createElement('span');cap.className='hn-cap';
+    const d=document.createElement('span');d.className='hn-date';d.textContent='LAB NEWS  |  '+it.date;
+    const t=document.createElement('span');t.className='hn-title';t.textContent=it.title;
+    cap.append(d,t);b.append(wrap,cap);
+    b.addEventListener('click',()=>openNews(it.id));
+    frame.appendChild(b);
+    const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',(i+1)+'번째 소식');
+    dot.addEventListener('click',()=>{show(i);restart();});
+    dots.appendChild(dot);
+    return b;
+  });
+  const all=document.createElement('a');all.href='#';all.className='hn-all';all.textContent='전체 소식 보기 →';
+  all.addEventListener('click',e=>{e.preventDefault();showPage('news');});
+  foot.append(dots,all);
+  box.append(frame,foot);
+  let cur=0,timer=null;
+  function show(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===cur);s.tabIndex=k===cur?0:-1;});
+    [...dots.children].forEach((d,k)=>d.classList.toggle('active',k===cur));
+  }
+  function start(){
+    if(slides.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    timer=setInterval(()=>show(cur+1),5000);
+  }
+  function stop(){clearInterval(timer);timer=null;}
+  function restart(){stop();start();}
+  box.addEventListener('mouseenter',stop);
+  box.addEventListener('mouseleave',restart);
+  show(0);start();
+})();
 </script>
 </body>
 </html>
